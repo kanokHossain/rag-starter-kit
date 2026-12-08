@@ -1,6 +1,7 @@
 # RAG Starter Kit
 
 [![CI](https://github.com/kanokHossain/rag-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/kanokHossain/rag-starter-kit/actions/workflows/ci.yml)
+[![Release](https://github.com/kanokHossain/rag-starter-kit/actions/workflows/release.yml/badge.svg)](https://github.com/kanokHossain/rag-starter-kit/actions/workflows/release.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -80,6 +81,15 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 rag eval evals/sample.yaml     # offline, no API key needed
 rag serve                      # API on http://127.0.0.1:8000
+```
+
+## Container image
+
+Every push to `main` publishes a multi-arch image (`linux/amd64`, `linux/arm64`) to GitHub Container Registry, tagged `latest` and with the short commit SHA. Version tags (`v1.2.3`) also publish `1.2.3`, `1.2` and `1`.
+
+```bash
+docker pull ghcr.io/kanokhossain/rag-starter-kit:latest
+docker run --rm -p 8000:8000 ghcr.io/kanokhossain/rag-starter-kit:latest
 ```
 
 ## Use a real model
